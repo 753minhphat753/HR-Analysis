@@ -2,6 +2,8 @@
 
 A multi-page **Power BI** workforce analytics and retention risk solution built on structured HR records (`HRDataset.xlsx`). The project transforms raw multi-sheet employee records into a unified semantic data model and an executive-ready, three-page interactive dashboard covering workforce demographics, an employee-level audit directory, and stakeholder retention risk & absence cost exposure.
 
+![HR Workforce Dashboard — Executive Summary](docs/images/executive-summary.png)
+
 > **Disclaimer (from Report):** This report and all associated visuals and data analyses are based on fictive, synthetic data and do not reflect real individuals, organizations, or business operations. The project is designed for educational and portfolio demonstration of Power BI data modeling, analytical storytelling, and multi-theme UI design.
 
 ---
@@ -35,11 +37,11 @@ A multi-page **Power BI** workforce analytics and retention risk solution built 
 | **Business Domain** | Human Resources (HR) & People Analytics |
 | **Main Objective** | Monitor workforce composition, diagnose turnover drivers, and surface retention risk and absence cost exposure for leadership |
 | **Technologies Used** | Power BI Desktop (PBIR format), Power Query, DAX, Microsoft Excel, JSON Custom Themes |
-| **Project Scope** | 311 combined employee records across 6 departments, 30 positions, and 21 unique managers (hiring span: 2006–2018; dataset labeled *"Data as of Jan 2025"*) |
+| **Project Scope** | **298** active-model employee records across 6 departments, 30 positions, and 21 unique managers (plus 13 incremental records in `EmployeeNew`; hiring span: 2006–2018; workbook labeled *"Data as of Jan 2025"*) |
 
 ### Why It Matters
 
-High employee turnover, unmonitored absenteeism, and uneven engagement directly affect operational continuity, payroll efficiency, and management capacity. This project consolidates fragmented HR workbook sheets into a single analytical model so executives and HR partners can move smoothly from **macro workforce KPIs** to **individual employee records** and **high-risk retention watchlists**.
+High employee turnover, unmonitored absenteeism, and uneven engagement directly affect operational continuity, payroll efficiency, and management capacity. This project consolidates multi-sheet HR workbook data into a single analytical model so executives and HR partners can move seamlessly from **macro workforce KPIs** to **individual employee records** and **high-risk retention watchlists**.
 
 ---
 
@@ -49,17 +51,17 @@ High employee turnover, unmonitored absenteeism, and uneven engagement directly 
 
 *(Note: Because the dataset is synthetic with no named real-world client, the business scenario below frames the analytical problem addressed by the report.)*
 
-An organization's HR and executive leadership team maintains employee master data, new-hire records, and organizational lookup tables across separate Excel worksheets. Leadership needs a centralized BI solution to understand workforce health, pinpoint why and where attrition is occurring, evaluate recruitment channel effectiveness, and prioritize retention interventions for high-risk staff.
+An organization's HR and executive leadership team maintains employee records and organizational lookup tables across separate Excel worksheets. Leadership needs a centralized BI solution to understand workforce health, pinpoint why and where attrition is occurring, evaluate recruitment channel effectiveness, and prioritize retention interventions for high-risk staff.
 
 ### Business Problem
 
-- Workforce data is split across legacy (`Employee`) and incremental (`EmployeeNew`) tables with inconsistent schemas, mixed date formats, and separate lookup sheets.
+- Workforce data is stored across raw Excel sheets with metadata banner rows, composite identifier columns, trailing whitespace, and mixed date formats alongside separate lookup tables.
 - Without unified KPI tracking, leadership lacks visibility into which departments, managers, or recruitment sources drive disproportionate turnover and absence costs.
 
 ### Analytical Objectives
 
-1. **Consolidate and standardize** multi-sheet HR data into a clean, relational Power BI semantic model.
-2. **Track core HR KPIs** (Headcount, Turnover Rate, Absenteeism, Salary Expenses, Satisfaction, Engagement, Tenure, Age) across organizational dimensions.
+1. **Clean and model** raw multi-sheet HR data into a relational Power BI semantic model.
+2. **Track core HR KPIs** (`Total Employees`, `Employee Turnover Rate`, `Avg. Absenteeism Rate`, `Total Salary Expenses`, `Avg. Satisfaction Score`, `Avg. Tenure`, `Avg. Age`) across organizational dimensions.
 3. **Identify attrition patterns** across departments, recruitment sources, and termination reasons.
 4. **Assess retention risk and cost exposure** by manager, department, and payroll tier to support targeted HR action.
 
@@ -67,17 +69,17 @@ An organization's HR and executive leadership team maintains employee master dat
 
 ## 3. Business Questions & Key Performance Indicators
 
-The following business questions and KPIs are directly supported by the visuals and semantic model in `report/K53-Dang Minh Phat.pbix`:
+The following business questions and KPIs are directly implemented in [`report/K53-Dang Minh Phat.pbix`](report/K53-Dang%20Minh%20Phat.pbix):
 
-| Business Question | KPI / Metric (Model Reference) | Observed Scope / Visual Usage | Analytical Purpose |
+| Business Question | KPI / Metric (Model Reference) | Observed Dashboard Scope | Analytical Purpose |
 | :--- | :--- | :--- | :--- |
-| **What is the overall size, cost, and health of the workforce?** | `Total Employees`, `Total Salary Expenses`, `Avg. Tenure`, `Avg. Age`, `Avg. Satisfaction Score`, `Avg. Engagement Score` | Top KPI cards and dimension matrix on *Executive Summary* | Establish baseline workforce scale, payroll commitment, and sentiment |
-| **How severe is employee attrition and why are employees leaving?** | `Employee Turnover Rate`, headcount by `TerminationReason`, `Termination` (`Yes`/`No`) | KPI card, *Turnover Rate by Department*, *Departure Reason* bar chart (excluding `null` / `NA-StillEmployed`) | Quantify overall and departmental turnover and separate voluntary vs. involuntary drivers |
+| **What is the overall size, cost, and health of the workforce?** | `Total Employees` (298), `Total Salary Expenses` (\$20.44M), `Avg. Tenure` (13.47 yrs), `Avg. Age` (47.9 yrs), `Avg. Satisfaction Score` (3.88), `Avg. Engagement Score` (4.11) | Top KPI cards and dimension matrix on *Executive Summary* | Establish baseline workforce scale, payroll commitment, and sentiment |
+| **How severe is employee attrition and why are employees leaving?** | `Employee Turnover Rate` (34.90%), headcount by `TerminationReason`, `Termination` (`Yes`/`No`) | KPI card, *Turnover Rate by Department*, *Departure Reason* bar chart (excluding `null` / `NA-StillEmployed`) | Quantify overall and departmental turnover and separate voluntary vs. involuntary drivers |
 | **Which recruitment channels deliver higher volume and stronger retention/engagement?** | `Total Employees`, `Employee Turnover Rate`, `Avg. Engagement Score`, `Avg. Tenure` by `RecruitmentSource` | *Top Recruitment Sources* funnel chart with engagement & tenure tooltips | Evaluate sourcing quality beyond raw hire volume |
-| **How do workforce metrics vary across demographic dimensions?** | Dynamic breakdown via `Dimension` Field Parameter (`Demographics`) | *Workforce Metrics Overview by Dimension* matrix on *Executive Summary* | Enable self-service slicing across 7 demographic dimensions without duplicating visuals |
-| **Which departments, managers, and employees carry the highest retention risk and absence cost?** | `High Retention Risk` count (`Retention Risk = "High"`), `Cost per Absence`, `AbsenceDays`, `Payroll Exposure` | *Stakeholder Insights* KPIs, scatter risk matrix, manager bar chart, and *Priority Retention Watchlist* | Direct management attention toward high-payroll/high-risk segments and absence cost concentrations |
+| **How do workforce metrics vary across demographic dimensions?** | Dynamic breakdown via `Dimension` Field Parameter (`Demographics`) | *Workforce Metrics Overview by Dimension* matrix on *Executive Summary* | Enable self-service slicing across 7 dimensions (`Department`, `Position`, `Gender`, `Citizenship`, `Age`, `Marital Status`, `Ethnicity`) |
+| **Which departments, managers, and employees carry the highest retention risk and absence cost?** | `High Retention Risk` (19), `Est. Absence Cost` (\$820K), `Total Absence Days` (3K), `Payroll Exposure` | *Stakeholder Insights* KPIs, scatter risk matrix, manager bar chart, and *Priority Retention Watchlist* | Direct management attention toward high-payroll/high-risk segments and absence cost concentrations |
 
-> **Note on Calculation Formulas:** The exact DAX expressions inside the `Measure` table and calculated columns (`Age Category`, `Retention Risk`, `Cost per Absence`) reside in the compressed binary `DataModel` inside `.pbix` and could not be extracted via text inspection (`Xpress9` SSAS backup compression). Exact formulas should be verified directly in Power BI Desktop.
+> **Note on Calculation Formulas:** Exact DAX expressions inside the `Measure` table and calculated columns (`Age Category`, `Retention Risk`, `Cost per Absence`, `Age`, `Absenteeism Rate`) reside inside the compressed binary `DataModel` in `.pbix` and should be inspected directly in Power BI Desktop.
 
 ---
 
@@ -89,215 +91,207 @@ The following business questions and KPIs are directly supported by the visuals 
 
 ### Workbook Sheets & Record Counts
 
-| Worksheet | Header Offset | Rows (Data) | Columns | Role in Model |
+| Worksheet | Header Offset | Rows (Data) | Columns | Status in Power BI Model |
 | :--- | :--- | :---: | :---: | :--- |
-| `Employee` | Row 3 (2 title rows above) | 298 | 20 | Primary historical employee fact/profile records |
-| `EmployeeNew` | Row 1 | 13 | 20 | Incremental new employee records (all `Active`) |
-| `Position` | Row 2 (1 title row above) | 30 | 3 | Job position dimension (`PositionID` → `DeptID`) |
-| `Department` | Row 2 (1 title row above) | 6 | 2 | Department lookup (`DeptID`, `Department`) |
-| `MaritalStatus` | Row 2 (1 title row above) | 5 | 2 | Marital status lookup (`MaritalStatusID`, `MaritalDesc`) |
-| `Performance` | Row 2 (1 title row above) | 4 | 2 | Performance tier lookup (`PerfScoreID`, `PerformanceScore`) |
-| `Manager` | Row 1 | 23 | 2 | Manager lookup (`ManagerID`, `ManagerName`; 21 unique names) |
+| `Employee` | Row 3 (2 title rows above) | 298 | 20 | Loaded as core `Employee` fact/entity table (**298** rows in report) |
+| `Position` | Row 2 (1 title row above) | 30 | 3 | Loaded as `Position` dimension (`PositionID` -> `DeptID`) |
+| `Department` | Row 2 (1 title row above) | 6 | 2 | Loaded as `Department` dimension (`DeptID`, `Department`) |
+| `MaritalStatus` | Row 2 (1 title row above) | 5 | 2 | Loaded as `MaritalStatus` dimension (`MaritalStatusID`, `MaritalDesc`) |
+| `Performance` | Row 2 (1 title row above) | 4 | 2 | Loaded as `Performance` dimension (`PerfScoreID`, `PerformanceScore`) |
+| `Manager` | Row 1 | 23 | 2 | Loaded as `Manager` dimension (`ManagerID`, `ManagerName`; 21 unique names) |
+| `EmployeeNew` | Row 1 | 13 | 20 | Present in workbook (13 incremental `Active` hires); **not merged** into current report model |
 
-### Data Dictionary (Combined `Employee` + `EmployeeNew` Schema: 311 Records)
+### Data Dictionary (`Employee` Sheet — 298 Records Loaded in Dashboard)
 
-| Column | Type / Format in Raw Excel | Nulls (of 311) | Description & Observed Values |
+| Column | Raw Excel Format | Nulls (of 298) | Description & Observed Values |
 | :--- | :--- | :---: | :--- |
-| `EmployeeID` / `Employee` | Int (`EmployeeNew`) / Composite `"ID-Name"` (`Employee`) | 0 | Unique employee identifier (`EmployeeID` has 311 unique values across both sheets with 0 overlap) |
-| `ManagerID` | Integer (FK → `Manager`) | 0 | Foreign key to reporting manager (100% referential match) |
-| `PositionID` | Integer (FK → `Position`) | 0 | Foreign key to role and department (30 distinct positions; 100% match) |
-| `MaritalStatusID` | Integer (FK → `MaritalStatus`) | 0 | Values `0–4`: `Single`, `Married`, `Divorced`, `Separated`, `Widowed` |
-| `PerformanceScoreID` | Integer (FK → `Performance`) | 0 | Values `1–4`: `Not To Keep`, `Needs Improvement`, `Fully Meets`, `Exceeds` |
-| `Location` | Text (`Employee` only) | N/A in `EmployeeNew` | US State abbreviation (264 `MA`, 6 `CT`, and 28 across 26 other states) |
-| `Birthday` | Mixed Excel Date & `MM/DD/YY` text | 0 | Birthdates; spans `1951-02-01` to `1992-08-17` (when 2-digit years are mapped to `19xx`) |
-| `Gender` | `'F'` / `'M '` (`Employee`) & `'Female'` / `'Male'` (`EmployeeNew`) | 0 | Standardized to `Female` (176) and `Male` (135) |
+| `Employee` | Composite `"ID-Name"` text | 0 | Split into `EmployeeID` & `EmployeeName` (298 unique employees) |
+| `ManagerID` | Integer (FK -> `Manager`) | 0 | Foreign key to reporting manager (100% referential match) |
+| `PositionID` | Integer (FK -> `Position`) | 0 | Foreign key to role and department (30 distinct positions; 100% match) |
+| `MaritalStatusID` | Integer (FK -> `MaritalStatus`) | 0 | Values `0–4`: `Single`, `Married`, `Divorced`, `Separated`, `Widowed` |
+| `PerformanceScoreID` | Integer (FK -> `Performance`) | 0 | Values `1–4`: `Not To Keep`, `Needs Improvement`, `Fully Meets`, `Exceeds` |
+| `Location` | Text | 0 | US State abbreviation (264 `MA`, 6 `CT`, and 28 across 26 other states) |
+| `Birthday` | Mixed Excel Date & `MM/DD/YY` text | 0 | Birthdates (163 stored as 2-digit year strings; spans `1951–1992` when mapped to `19xx`) |
+| `Gender` | `'F'` (169) / `'M '` (129) | 0 | Standardized to `Female` (**56.71%**) and `Male` (**43.29%**) |
 | `CitizenDesc` | Text | 0 | Citizenship status |
 | `RaceDesc` | Text | 0 | Employee ethnicity/race description |
-| `DateofHire` | Mixed Excel Date & `M/D/YYYY` text | 0 | Hire date (`2006-09-01` to `2018-09-07`) |
+| `DateofHire` | Mixed Excel Date & `M/D/YYYY` text | 0 | Hire date (`2006-09-01` to `2018-09-07`; 138 stored as text) |
 | `RecruitmentSource` | Text | 0 | 9 sourcing channels (e.g., `Indeed`, `LinkedIn`, `Google Search`, `Employee Referral`) |
-| `EmploymentStatus` | Text | 0 | `Active` (207), `Voluntarily Terminated` (88), `Terminated for Cause` (16) |
-| `Termination` | `0`/`1` (`Employee`) & `'No'` (`EmployeeNew`) | 0 | Binary/text termination flag (`Yes`: 104, `No`: 207) |
-| `DateofTermination` | Mixed Excel Date & `M/D/YYYY` text | 207 | Populated only for the 104 terminated employees (`2010-08-30` to `2018-10-11`) |
-| `TerminationReason` | Text | 207 | Populated for terminated staff (17 distinct reasons) |
-| `Salary` | Numeric | 0 | Annual salary (`$45,046` to `$250,000`; Mean `$69,020.68`; Median `$62,810.00`) |
+| `EmploymentStatus` | Text | 0 | `Active` (194), `Voluntarily Terminated` (88), `Terminated for Cause` (16) |
+| `Termination` | Integer `0` / `1` | 0 | Standardized to `No` (194) and `Yes` (104) |
+| `DateofTermination` | Mixed Excel Date & `M/D/YYYY` text | 194 | Populated only for the 104 terminated staff (`2010-08-30` to `2018-10-11`) |
+| `TerminationReason` | Text | 194 | Populated for terminated staff (17 distinct reasons) |
+| `Salary` | Numeric | 0 | Annual salary (`$45,046` to `$250,000`; Mean `$68,588.81`; Median `$62,586.50`) |
 | `EngagementScore` | Decimal | 0 | Employee engagement rating (Mean `4.11`) |
-| `SatisfactionScore` | Integer / Decimal | 0 | Employee satisfaction rating (Mean `3.89`) |
-| `AbsenceDays` | Integer | 0 | Recorded absence days (`1` to `20`; Total `3,184`; Mean `10.24`) |
-
-### Model Tables Observed in Power BI (`DiagramLayout`)
-
-The Power BI semantic model contains **8 tables**:
-- Fact/Entity table: `Employee` (combining `Employee` + `EmployeeNew`, plus engineered fields `Age Category`, `Retention Risk`, `Cost per Absence`, and denormalized helper attributes such as `Position`, `Performance`, `MaritalStatus`)
-- Dimension tables: `Department`, `Position`, `Manager`, `MaritalStatus`, `Performance`
-- Utility / Presentation tables: `Measure` (centralized DAX measures) and `Dimension` (Field Parameter for dynamic demographic slicing)
+| `SatisfactionScore` | Integer | 0 | Employee satisfaction rating (Mean `3.88`) |
+| `AbsenceDays` | Integer | 0 | Recorded absence days (`1` to `20`; Total `3,069`; Mean `10.30`) |
 
 ---
 
 ## 5. Exploratory Data Analysis (EDA)
 
-Auditing `data/HRDataset.xlsx` across all 311 combined records reveals the key distributions and relationships underlying the dashboard visuals:
+Auditing the **298** `Employee` records in [`data/HRDataset.xlsx`](data/HRDataset.xlsx) alongside the rendered Power BI visuals reveals the key patterns behind the dashboard:
 
 ### 5.1 Univariate & Workforce Baseline Analysis
-- **Headcount & Status:** Out of **311 total employees**, **207 (66.56%)** are `Active` and **104 (33.44%)** are `Terminated` (**88** voluntarily terminated; **16** terminated for cause).
-- **Compensation:** Total payroll across the dataset is **$21,465,433** (Mean: **$69,020.68**, Median: **$62,810.00**, Range: **$45,046–$250,000**), indicating right-skewness driven by senior/technical and executive roles.
-- **Sentiment & Attendance:** Average Satisfaction Score is **3.89**, average Engagement Score is **4.11**, and total recorded absence is **3,184 days** (Mean: **10.24 days/employee**, Range: **1–20**).
-- **Demographics:** **176 Female (56.59%)** and **135 Male (43.41%)** employees. Corrected birthdates span **1951–1992** (approx. **32.4 to 73.9 years**, average **45.9 years** as of Jan 2025).
+- **Headcount & Status:** Out of **298** employees in the model, **194 (65.10%)** are `Active` and **104 (34.90%)** are `Terminated` (**88** voluntarily terminated; **16** terminated for cause).
+- **Compensation:** Total payroll is **\$20,439,464** (Mean: **\$68,588.81**, Median: **\$62,586.50**, Range: **\$45,046–\$250,000**), indicating right-skewness from specialized technical and executive roles.
+- **Sentiment & Attendance:** Average Satisfaction Score is **3.88**, average Engagement Score is **4.11**, and total absence across the cohort is **3,069 days** (Mean: **10.30 days**, Avg. Absenteeism Rate: **0.21%**).
+- **Demographics:** **169 Female (56.71%)** and **129 Male (43.29%)** employees; age distribution concentrates in **35–44** (`132` employees) and **45–54** (`102` employees), with overall `Avg. Age` **47.9** years and `Avg. Tenure` **13.47** years in the report.
 
 ### 5.2 Departmental & Organizational Distribution
-- **Headcount Concentration:** `Production` accounts for **209 of 311 employees (67.20%)**, followed by `IT/IS` (**50**), `Sales` (**31**), `Admin Offices` (**10**), `Software Engineering` (**10**), and `Executive Office` (**1**).
-- **Manager Span & Absence Volume:** Top managers by total absence days include `Kelley Spirea` (250 days across 22 staff), `Webster Butler` (249 days across 21 staff), `Michael Albert` (240 days across 22 staff), and `Kissy Sullivan` (233 days across 22 staff).
+- **Headcount Concentration:** `Production` accounts for **203 of 298 employees (68.12%)**, followed by `IT/IS` (**45**), `Sales` (**30**), `Software Engineering` (**10**), `Admin Offices` (**9**), and `Executive Office` (**1**).
+- **Risk Tier Mix (from *Stakeholder Insights*):** Payroll exposure is distributed across **\$10.8M** (`Low` risk), **\$8.5M** (`Medium` risk), and **\$1.2M** (`High` risk — **19** employees), with estimated total absence cost reaching **\$820K**.
 
 ### 5.3 Bivariate & Attrition Analysis
-- **Turnover by Department:** `Production` has both the largest headcount and highest turnover at **39.71%** (83 of 209), compared to **20.00%** in `IT/IS` (10 of 50) and **16.13%** in `Sales` (5 of 31). `Admin Offices` and `Software Engineering` each have **30.00%** (3 of 10).
-- **Turnover by Gender:** Turnover rates are similar between `Female` (**34.09%**, 60/176) and `Male` (**32.59%**, 44/135), while average salary is **$67,786.73** for Female and **$70,629.40** for Male employees (unadjusted for role mix).
-- **Turnover by Recruitment Source:** High-volume channels `Indeed` (**87** hires, **24.14%** turnover) and `LinkedIn` (**76** hires, **23.68%** turnover) show substantially lower attrition than `Google Search` (**49** hires, **61.22%** turnover), `Diversity Job Fair` (**29** hires, **55.17%**), and `CareerBuilder` (**23** hires, **47.83%**). `Employee Referral` (**31** hires, **16.13%**) and `Website` (**13** hires, **7.69%**) show the lowest turnover among multi-hire channels.
-- **Performance vs. Engagement & Attrition:** Employees rated `Needs Improvement` (`n=18`) average **2.99** engagement and **55.56%** turnover (10/18), and `Not To Keep` (`n=13`) average **2.40** engagement and **30.77%** turnover (4/13), whereas `Exceeds` (`n=37`) averages **4.48** engagement and **21.62%** turnover (8/37).
-- **Linear Correlation Check:** Pairwise Pearson correlations among numeric variables (`Salary`, `EngagementScore`, `SatisfactionScore`, `AbsenceDays`) are weak (`|r| <= 0.19`), with the strongest linear pair being `EngagementScore` vs. `SatisfactionScore` (**r = 0.1871**).
+- **Turnover by Department:** `Production` exhibits the highest turnover at **40.89%** (**83/203**), followed by `Admin Offices` (**33.33%**, 3/9), `Software Engineering` (**30.00%**, 3/10), `IT/IS` (**22.22%**, 10/45), and `Sales` (**16.67%**, 5/30). Within `Production`, `Production Technician II` reaches **47.27%** turnover vs. **39.10%** for `Production Technician I`.
+- **Turnover by Gender:** Attrition rates are closely aligned between `Female` (**35.50%**, 60/169) and `Male` (**34.11%**, 44/129).
+- **Turnover by Recruitment Source:** `Indeed` (**81** hires, **25.93%** turnover) and `LinkedIn` (**73** hires, **24.66%**) achieve substantially lower attrition than `Google Search` (**49** hires, **61.22%**), `Diversity Job Fair` (**28** hires, **57.14%**), and `CareerBuilder` (**22** hires, **50.00%**). `Employee Referral` (**30** hires, **16.67%**) and `Website` (**12** hires, **8.33%**) retain employees best among multi-hire channels.
+- **Performance vs. Engagement & Attrition:** `Exceeds` (`n=36`) averages **4.49** engagement and **22.22%** turnover; `Fully Meets` (`n=233`) averages **4.23** engagement and **35.19%** turnover; `Needs Improvement` (`n=17`) drops to **3.01** engagement with **58.82%** turnover (`10/17`) and **11.76** average absence days; `Not To Keep` (`n=12`) averages **2.24** engagement and **33.33%** turnover (`4/12`).
+- **Linear Correlation Check:** Pairwise Pearson correlations among `Salary`, `EngagementScore`, `SatisfactionScore`, and `AbsenceDays` are weak (`|r| <= 0.21`), with `EngagementScore` vs. `SatisfactionScore` at **r = 0.2085** and `AbsenceDays` vs. `EngagementScore` at **r = -0.0254**.
 
 ---
 
 ## 6. Data Cleaning & Preprocessing
 
-Comparing the raw worksheets in `data/HRDataset.xlsx` against the resulting semantic model (`DiagramLayout` and PBIR `visual.json` projections) highlights the following data quality issues and transformations:
+Inspecting Power Query's **Applied Steps** alongside raw Excel data confirms structured ETL preparation inside the `Employee` query:
 
-| Original Data Issue (Observed in Excel) | Action / Standardization | Business & Technical Rationale | Impact on Dataset |
+![Power Query Applied Steps for Employee](docs/images/power-query-steps.png)
+
+| Original Data Issue (Observed in Excel) | Action Taken in Power Query / Report | Business & Technical Rationale | Impact on Resulting Dataset |
 | :--- | :--- | :--- | :--- |
-| **Title banner rows above headers** in `Employee` (2 rows), `Position`, `Department`, `MaritalStatus`, `Performance` (1 row each) | Promoted actual header rows after skipping metadata rows | Prevents header corruption and ensures clean column typing on import | Clean tabular schemas across all lookup and fact tables |
-| **Split employee sources** (`Employee`: 298 rows vs. `EmployeeNew`: 13 rows) with mismatched schemas (`Employee` composite vs. `EmployeeID` + `EmployeeName`; `Location` absent in `EmployeeNew`) | Split `"ID-Name"` composite field and appended `EmployeeNew` into a unified `Employee` model table | Consolidates historical and new-hire cohorts into a single source of truth | Unified **311** non-overlapping employee records (`EmployeeNew` no longer separate in model) |
-| **Inconsistent categorical encoding** (`Gender`: `'M '` with trailing space / `'F'` vs. `'Male'` / `'Female'`; `Termination`: `0`/`1` vs. `'No'`; `Department`: `'Production       '` trailing spaces) | Trimmed whitespace and standardized `Gender` (`Male`/`Female`) and `Termination` (`Yes`/`No`, confirmed by PBIR visual filters) | Prevents split categories in slicers, donut charts, and KPI filters | Accurate grouping across all gender, department, and status visuals |
-| **Mixed date types & 2-digit year strings** (`Birthday`: 169 strings like `'08/26/80'` mixed with `datetime`; `DateofHire`: 138 text dates; `DateofTermination`: 58 text dates) | Parsed mixed date formats into unified Date types | Required for accurate `Avg. Age`, `Age Category`, and `Avg. Tenure` calculations | Consistent age and tenure computation *(see [Limitations](#12-limitations--future-improvements) on 2-digit year century risk)* |
-| **Nulls & placeholder values in `TerminationReason`** (207 nulls for active staff) | Visual-level filter excludes `null` and `'NA-StillEmployed'` in *Departure Reason* chart | Prevents active employees from distorting departure driver rankings | Isolates the **104** terminated records for attrition root-cause analysis |
-| **Missing analytical segmentation fields** | Derived `Age Category`, `Retention Risk` (`High`, etc.), and `Cost per Absence` on `Employee` | Translates raw attributes into executive risk tiers and financial exposure metrics | Enables Page 3 (*Stakeholder Insights*) risk & cost analysis |
-
-> **Audit Transparency:** Because Power Query M scripts and DAX expressions inside the `DataModel` binary could not be decompressed directly, the exact M steps and DAX formulas are inferred from comparing the verified raw Excel schema against the verified PBIR model tables/columns (`DiagramLayout`, `visual.json`).
+| **Title banner rows above column headers** in `Employee`, `Position`, `Department`, `MaritalStatus`, `Performance` | Removed top metadata rows and promoted true headers | Prevents schema errors during refresh | Clean tabular headers across all 6 imported tables |
+| **Composite `Employee` identifier** (`"10026-Adinolfi, Wilson  K"`) | Split into `EmployeeID` & `EmployeeName`, renamed columns, and applied `Trimmed Text` | Enables clean employee directory display and search slicers | Consistent employee names on Page 2 & Page 3 matrices |
+| **Inconsistent categorical values & whitespace** (`Gender`: `'M '` / `'F'`; `Termination`: `0`/`1`; `Department`: `'Production       '`) | Applied `Trimmed Text` and multiple `Replaced Value` steps (`Gender` -> `Male`/`Female`; `Termination` -> `Yes`/`No`) | Prevents fragmented categories in slicers, donut charts, and KPI filters | Accurate grouping across all gender, department, and status visuals |
+| **Mixed Excel date serials & US-format text dates** (`Birthday`, `DateofHire`, `DateofTermination`) | Applied `Changed Type with Locale` (`en-US`) and `Changed Type` steps | Prevents locale errors (`DD/MM` vs. `MM/DD`) when computing tenure and age | Unified date columns for `Age`, `Age Category`, and `Tenure` calculations |
+| **Nulls & placeholder values in `TerminationReason`** (194 nulls for active staff) | Visual-level filter excludes `null` and `'NA-StillEmployed'` in *Departure Reason* | Prevents active staff from distorting exit-driver rankings | Isolates the **104** terminated records for attrition analysis |
+| **Missing analytical segmentation fields** | Derived `Age`, `Age Category`, `Absenteeism Rate`, `Retention Risk`, and `Cost per Absence` | Converts raw HR fields into executive risk tiers and financial exposure metrics | Powers *Executive Summary* age cohorts and *Stakeholder Insights* risk/cost visuals |
 
 ---
 
 ## 7. Analytical Methodology
 
-The project follows a structured **BI Semantic Modeling & Progressive Disclosure** workflow rather than ad-hoc scripting:
+The project applies a **Semantic Modeling & Progressive Disclosure** BI architecture:
 
-1. **Relational Star/Snowflake Modeling (Power BI):**
-   - `Employee` serves as the central entity table linked via integer keys (`ManagerID`, `PositionID`, `MaritalStatusID`, `PerformanceScoreID`) and `Position` → `Department` (`DeptID`).
-   - All core KPIs are decoupled into a dedicated `Measure` table (`Total Employees`, `Employee Turnover Rate`, `Avg. Absenteeism Rate`, `Total Salary Expenses`, `Avg. Satisfaction Score`, `Avg. Engagement Score`, `Avg. Tenure`, `Avg. Age`).
-2. **Dynamic Parameterization:**
-   - A `Dimension` Field Parameter (`Demographics`) allows users to dynamically switch row groupings in the *Workforce Metrics Overview by Dimension* matrix across 7 demographic cuts from a single tile slicer (`p1_slc_dim`).
+![Power BI Semantic Data Model](docs/images/data-model.png)
+
+1. **Star/Snowflake Semantic Modeling (Power BI):**
+   - `Employee` acts as the central fact/entity table connected via many-to-one (`*:1`) single-direction relationships to `Manager` (`ManagerID`), `MaritalStatus` (`MaritalStatusID`), `Performance` (`PerfScoreID`), and `Position` (`PositionID`), with a snowflake link from `Position` to `Department` (`DeptID`).
+   - Core KPIs are isolated inside a dedicated `Measure` table for maintainability.
+2. **Dynamic Field Parameterization:**
+   - A disconnected `Dimension` table (`Demographics`, `Demographics Fields`, `Demographics Order`) powers a tile slicer so users can dynamically pivot the *Workforce Metrics Overview by Dimension* matrix across 7 demographic cuts without duplicating report pages.
 3. **Three-Tier Analytical Storytelling:**
-   - **Tier 1 — Executive Summary:** Macro KPIs, demographic profile, hiring channels, and departmental turnover.
-   - **Tier 2 — Workforce Database:** Granular employee-level audit matrix for operational verification and HR lookup.
-   - **Tier 3 — Stakeholder Insights:** Risk-weighted segmentation (`Retention Risk`), department risk matrix (Satisfaction vs. Turnover scatter), manager-level absence cost exposure, and an actionable *Priority Retention Watchlist*.
+   - **Tier 1 — Executive Summary:** High-level KPIs, demographics, sourcing funnel, and departmental turnover.
+   - **Tier 2 — Workforce Database:** Granular employee-level directory for operational audit and lookup.
+   - **Tier 3 — Stakeholder Insights:** Retention risk segmentation, satisfaction-vs-turnover risk matrix, manager absence cost ranking, and an actionable *Priority Retention Watchlist*.
 
 ---
 
 ## 8. Data Visualization & Dashboard
 
-The Power BI report ([`report/K53-Dang Minh Phat.pbix`](report/K53-Dang%20Minh%20Phat.pbix)) is built on a `1920 x 1080` (`FitToPage`) canvas using the **PBIR** report definition format and supports 3 interchangeable JSON themes stored in `assets/themes/`:
-- `Theme1.json`: **Mint Emerald HR Analytics** (currently active in `report.json`)
-- `Theme2.json`: **Slate Steel Workforce Directory**
-- `Theme3.json`: **Executive Sapphire & Amber**
+The Power BI report ([`report/K53-Dang Minh Phat.pbix`](report/K53-Dang%20Minh%20Phat.pbix)) uses a `1920 x 1080` (`FitToPage`) PBIR layout and ships with 3 custom JSON themes in `assets/themes/` (`Theme1.json` — *Mint Emerald HR Analytics* [active], `Theme2.json` — *Slate Steel Workforce Directory*, and `Theme3.json` — *Executive Sapphire & Amber*).
 
 ### Page 1: Executive Summary
 - **Objectives:** Deliver an at-a-glance health check of workforce scale, compensation, sentiment, demographics, and attrition.
-- **KPI Cards (7):** `Total Employees`, `Employee Turnover Rate`, `Avg. Absenteeism Rate`, `Total Salary Expenses`, `Avg. Satisfaction Score`, `Avg. Tenure`, `Avg. Age`.
-- **Visualizations:**
-  - *Age Distribution* (bar chart with drill-down from `Age Category` to `Department`)
-  - *Gender Distribution* (donut chart with center icon & turnover rate tooltip)
-  - *Departure Reason* (horizontal bar chart filtered to terminated staff)
-  - *Top Recruitment Sources* (funnel chart with engagement & tenure tooltips)
-  - *Turnover Rate by Department* (clustered column chart)
-  - *Workforce Metrics Overview by Dimension* (multi-metric matrix driven by the 7-option `Demographics` field parameter slicer)
-- **Interactions:** Slicers for `Department`, `Manager Name`, `Performance Score`, and `Demographics`; Page Navigator (`p1_nav`); interactive Info/Disclaimer popup controlled by bookmarks (`bm_show_disclaimer` / `bm_hide_disclaimer`).
+- **KPI Cards (7):** `Total Employees` (**298**), `Total Salary Expenses` (**\$20.44M**), `Employee Turnover Rate` (**34.90%**), `Avg. Tenure` (**13.47**), `Avg. Absenteeism Rate` (**0.21%**), `Avg. Satisfaction Score` (**3.88**), `Avg. Age` (**47.9**).
+- **Visualizations:** *Age Distribution* (bar chart with `Age Category` -> `Department` drill-down), *Gender Distribution* (donut chart), *Departure Reason* (bar chart), *Turnover Rate by Department* (column chart), *Workforce Metrics Overview by Dimension* (matrix with conditional data bars & KPI icons), and *Top Recruitment Sources* (funnel chart).
+- **Interactions:** Slicers for `Department`, `Performance Score`, `Manager Name`, and the 7-tile `Demographics` field parameter; Page Navigator; Info/Disclaimer popup (`bm_show_disclaimer` / `bm_hide_disclaimer`).
+
+![Executive Summary — Interactive Filtering (Production & Position Dimension)](docs/images/executive-interaction.png)
+*Example interaction on Page 1: filtering `Department = Production` (**203** employees, **40.89%** turnover) and switching the `Demographics` field parameter to `Position`.*
 
 ### Page 2: Workforce Database
-- **Objectives:** Provide HR analysts and managers an auditable, searchable directory of individual employee records.
-- **Visualizations:** *Global Employee Directory & Metrics Audit* matrix displaying `Salary`, `Tenure (Yrs)`, `Position`, `Absence Rate`, `Satisfaction`, `Recruitment Source`, `Gender`, `Marital Status`, `Performance`, `Retention Risk`, `Ethnicity`, and `Status` per `EmployeeName`.
-- **Interactions:** Slicers for `Department`, `Employee Name`, `Manager Name`, and `Performance Score`.
+
+![Workforce Database Overview](docs/images/workforce-database.png)
+
+- **Objectives:** Provide HR analysts and managers an auditable, searchable directory of all employee records.
+- **Visualizations:** *Global Employee Directory & Metrics Audit* matrix showing `Salary`, `Tenure (Yrs)`, `Position`, `Absence Rate`, `Satisfaction`, `Source`, `Gender`, `Marital Status`, `Performance`, `Retention Risk`, `Ethnicity`, and `Status` per employee.
+- **Interactions:** Slicers for `Employee Name`, `Department`, `Performance Score`, and `Manager Name`.
 
 ### Page 3: Stakeholder Insights (*Stakeholder Brief: Retention Risk & Cost Exposure*)
-- **Objectives:** Translate HR metrics into retention risk prioritization and financial/absence exposure for executive stakeholders.
-- **KPI Cards (6):** `Active Workforce` (`Termination = "No"`), `Departed Staff` (`Termination = "Yes"`), `High Retention Risk` (`Retention Risk = "High"`), `Avg. Engagement`, `Total Absence Days`, `Est. Absence Cost`.
-- **Visualizations:**
-  - *Department Risk Matrix: Satisfaction vs. Turnover* (scatter chart sized by `Total Employees` with `Total Salary Expenses` & `Avg. Engagement Score` tooltips)
-  - *Retention Risk Distribution by Department* (100% stacked bar chart)
-  - *Payroll Exposure by Retention Risk Tier* (clustered column chart with headcount, turnover, and absence cost tooltips)
-  - *Absence Cost Exposure by Manager* (bar chart ranked by `Est. Absence Cost`)
-  - *Priority Retention Watchlist (High-Risk Employees)* (pivot table filtered to `Retention Risk = "High"`)
-- **Interactions:** Slicers for `Department`, `Manager Name`, and `Performance Score`.
 
-> **Dashboard Screenshots:** No exported dashboard PNG screenshots are currently committed in the repository. *(See [Recommendations Before Publishing](#missing-items--pre-publish-checklist) in the audit summary for suggested screenshot additions.)*
+![Stakeholder Insights — Retention Risk & Cost Exposure](docs/images/stakeholder-insights.png)
+
+- **Objectives:** Translate HR metrics into retention risk prioritization and absence cost exposure for leadership.
+- **KPI Cards (6):** `Active Workforce` (**194**), `Departed Staff` (**104**), `High Retention Risk` (**19**), `Total Absence Days` (**3K**), `Est. Absence Cost` (**\$820K**), `Avg. Engagement` (**4.11**).
+- **Visualizations:**
+  - *Department Risk Matrix: Satisfaction vs. Turnover* (bubble scatter sized by headcount)
+  - *Retention Risk Distribution by Department* (100% stacked bar chart)
+  - *Payroll Exposure by Retention Risk Tier* (`Low`: **\$10.8M**, `Medium`: **\$8.5M**, `High`: **\$1.2M**)
+  - *Absence Cost Exposure by Manager* (led by `Janet King` **\$73K**, `Simon Roup` **\$61K**, `Kelley Spirea` **\$57K**, `Webster Butler` **\$53K**)
+  - *Priority Retention Watchlist (High-Risk Employees)* filtered to `Retention Risk = High` and sorted by salary impact (e.g., `Monroe, Peter` — `IT Manager`, **\$157,000**, `Needs Improvement`, `2.39` engagement, `13` absence days, **\$7,850** absence cost).
 
 ---
 
 ## 9. Key Insights & Findings
 
-All numerical findings below are directly verified from [`data/HRDataset.xlsx`](data/HRDataset.xlsx) (311 combined records):
+All quantitative insights below match [`data/HRDataset.xlsx`](data/HRDataset.xlsx) (`Employee` sheet, `n=298`) and the verified dashboard visuals:
 
 ### Insight 1: Attrition Is Heavily Concentrated in Production Operations
-- **Finding:** `Production` drives nearly **80%** of all company departures and exhibits the highest departmental turnover rate.
-- **Evidence:** `Production` employs **209 of 311 staff (67.20%)** and accounts for **83 of 104 terminations (79.81%)**, resulting in a **39.71%** turnover rate — nearly double `IT/IS` (**20.00%**, 10/50) and more than double `Sales` (**16.13%**, 5/31). `Production` also carries the lowest average salary (**$59,953.55** vs. **$97,064.64** in `IT/IS`).
-- **Interpretation:** Operational retention risk is disproportionately concentrated in front-line manufacturing/production roles rather than evenly spread across the business.
-- **Business Implication:** Company-wide retention initiatives will underperform unless tailored specifically to `Production` working conditions, compensation competitiveness, and shift/attendance pressures.
+- **Finding:** `Production` drives nearly **80%** of company terminations and records the highest departmental turnover rate.
+- **Evidence:** `Production` accounts for **203 of 298 employees (68.12%)** and **83 of 104 terminations (79.81%)**, yielding a **40.89%** turnover rate — nearly double `IT/IS` (**22.22%**, 10/45) and more than double `Sales` (**16.67%**, 5/30). Within `Production`, `Production Technician II` reaches **47.27%** turnover vs. **39.10%** for `Production Technician I`. `Production` also has the lowest average salary (**\$60,035.98** vs. **\$96,146.40** in `IT/IS`).
+- **Interpretation:** Retention risk is concentrated in front-line production operations rather than evenly distributed across functions.
+- **Business Implication:** Company-wide retention policies will underperform unless tailored specifically to `Production` compensation, shift schedules, and technician career progression.
 
-### Insight 2: Voluntary Departures & Compensation/Satisfaction Issues Dominate Exits
-- **Finding:** Over **84%** of terminations are voluntary, led by career progression, dissatisfaction, and pay-related reasons.
-- **Evidence:** Of the **104** terminated employees, **88 (84.62%)** were `Voluntarily Terminated` and **16 (15.38%)** were `Terminated for Cause`. Top recorded exit reasons are `Another position` (**20**), `unhappy` (**14**), `more money` (**11**), `career change` (**9**), and `hours` (**8**) — totaling **62 of 104 exits (59.62%)**.
-- **Interpretation:** Most departures reflect preventable pull/push factors (external opportunities, pay, schedule hours, workplace satisfaction) rather than involuntary performance or misconduct dismissals.
-- **Business Implication:** Improving manager check-ins, scheduling flexibility, and pay benchmarking could address the largest controllable share of attrition.
+### Insight 2: Voluntary Departures & Preventable Push/Pull Factors Dominate Exits
+- **Finding:** Over **84%** of exits are voluntary, led by external offers, dissatisfaction, pay, and hours.
+- **Evidence:** Of **104** terminated staff, **88 (84.62%)** were `Voluntarily Terminated` and **16 (15.38%)** were `Terminated for Cause`. Top exit reasons are `Another position` (**20**), `unhappy` (**14**), `more money` (**11**), `career change` (**9**), and `hours` (**8**) — totaling **62 of 104 exits (59.62%)**.
+- **Interpretation:** Most attrition stems from controllable employee-experience and compensation factors rather than involuntary misconduct or performance dismissals.
+- **Business Implication:** Structured stay-interviews, workload/schedule review, and pay benchmarking directly target the largest share of departures.
 
-### Insight 3: Recruitment Channel Mix Strongly Correlates with Turnover Disparities
-- **Finding:** Several high-volume recruitment channels suffer extreme attrition compared to referral and direct sources.
-- **Evidence:** `Google Search` (**49** hires) has a **61.22%** turnover rate (30 exits), `Diversity Job Fair` (**29** hires) has **55.17%** (16 exits), and `CareerBuilder` (**23** hires) has **47.83%** (11 exits). Conversely, `Indeed` (**87** hires, **24.14%**), `LinkedIn` (**76** hires, **23.68%**), `Employee Referral` (**31** hires, **16.13%**), and `Website` (**13** hires, **7.69%**) retain staff far better.
-- **Interpretation:** Sourcing channels appear to differ substantially in candidate-role fit or expectation alignment, though department mix (e.g., Production vs. IT hiring per channel) may also play a confounding role.
-- **Business Implication:** Recruiting budgets and screening efforts should be audited by channel-department pairing before scaling spend on high-attrition sources.
+### Insight 3: Recruitment Channels Show Wide Retention Disparities
+- **Finding:** Several sourcing channels exhibit more than double the attrition rate of referral and direct channels.
+- **Evidence:** `Google Search` (**49** hires) has **61.22%** turnover (30 exits), `Diversity Job Fair` (**28** hires) has **57.14%** (16 exits), and `CareerBuilder` (**22** hires) has **50.00%** (11 exits). By contrast, `Indeed` (**81** hires, **25.93%**), `LinkedIn` (**73** hires, **24.66%**), `Employee Referral` (**30** hires, **16.67%**), and `Website` (**12** hires, **8.33%**) retain staff far better.
+- **Interpretation:** Candidate-role expectation fit appears to vary substantially across channels, though departmental hiring mix (e.g., `Production` hiring via `Google Search`) may partially confound raw channel rates.
+- **Business Implication:** Audit channel performance within each department before reallocating recruiting spend away from high-turnover channels.
 
-### Insight 4: Low Performance Aligns with Sharp Drops in Engagement and High Turnover in the "Needs Improvement" Tier
-- **Finding:** Engagement falls sharply below average in lower performance tiers, with `Needs Improvement` showing the highest attrition.
-- **Evidence:** `Exceeds` (`n=37`) averages **4.48** engagement and **21.62%** turnover, and `Fully Meets` (`n=243`) averages **4.23** engagement and **33.74%** turnover. In contrast, `Needs Improvement` (`n=18`) drops to **2.99** engagement with **55.56%** turnover (10/18) and the highest average absence (**11.33 days**), while `Not To Keep` (`n=13`) averages **2.40** engagement.
-- **Interpretation:** Disengagement and elevated absence appear to co-occur with performance struggles, though directionality (whether low engagement drives poor performance or vice versa) cannot be established from cross-sectional data alone.
-- **Business Implication:** Early coaching and structured performance-support plans for `Needs Improvement` staff may recover productivity or reduce disruptive unplanned exits.
+### Insight 4: "Needs Improvement" Staff Show Acute Disengagement and High Turnover
+- **Finding:** Engagement drops sharply below baseline in lower performance tiers, while `Needs Improvement` shows the highest attrition and absenteeism.
+- **Evidence:** `Exceeds` (`n=36`) averages **4.49** engagement and **22.22%** turnover; `Fully Meets` (`n=233`) averages **4.23** engagement and **35.19%** turnover. In contrast, `Needs Improvement` (`n=17`) averages **3.01** engagement, **58.82%** turnover (**10/17**), and **11.76** absence days, while `Not To Keep` (`n=12`) averages **2.24** engagement.
+- **Interpretation:** Low engagement and elevated absenteeism co-occur with performance difficulties, though cross-sectional data cannot prove causal direction.
+- **Business Implication:** Early coaching and manager support for `Needs Improvement` employees can intervene before disengagement leads to resignation or termination.
 
-### Insight 5: Absence Volume Is Distributed Across Teams Rather Than Driven by One Single Linear Factor
-- **Finding:** Absence days total **3,184** across the workforce (mean **10.24 days**), and top managers oversee roughly **192–250 absence days** each, yet pairwise linear correlations with salary, satisfaction, and engagement are near zero.
-- **Evidence:** Linear correlation coefficients between `AbsenceDays` and `Salary` (`r = 0.0824`), `SatisfactionScore` (`r = 0.0752`), and `EngagementScore` (`r = -0.0088`) are negligible. Managers with the highest cumulative absence days include `Kelley Spirea` (**250 days**, 22 staff), `Webster Butler` (**249 days**, 21 staff), `Michael Albert` (**240 days**, 22 staff), and `Kissy Sullivan` (**233 days**, 22 staff).
-- **Interpretation:** Absence exposure at the manager level reflects team headcount size (21–22 direct reports, primarily in Production) and localized operational patterns rather than a simple linear relationship with pay or survey scores.
-- **Business Implication:** Monitoring absence cost exposure at the manager and individual watchlist level (as implemented on Page 3) is more actionable than relying on aggregate satisfaction scores to predict absenteeism.
+### Insight 5: High-Value Retention Risk & Absence Cost Concentrate in Key Teams and Roles
+- **Finding:** **19** high-risk employees represent **\$1.2M** in payroll exposure, while estimated absence costs (**\$820K** total) concentrate under specific managers rather than correlating linearly with salary or satisfaction.
+- **Evidence:** Pairwise correlations with `AbsenceDays` are near zero (`Salary` **r = 0.0632**, `SatisfactionScore` **r = 0.0710**, `EngagementScore` **r = -0.0254**). Meanwhile, `Stakeholder Insights` identifies top manager absence cost exposure under `Janet King` (**\$73K**), `Simon Roup` (**\$61K**), `Kelley Spirea` (**\$57K**), and `Webster Butler` (**\$53K**), and flags critical individual exposures such as `Monroe, Peter` (`IT Manager`, **\$157,000** salary, **\$7,850** absence cost, `Active`).
+- **Interpretation:** Financial exposure depends on individual salary levels, team size, and localized absence patterns rather than a single linear survey metric.
+- **Business Implication:** Using the *Priority Retention Watchlist* and manager absence rankings provides much sharper intervention targeting than tracking company-wide averages alone.
 
 ---
 
 ## 10. Business Recommendations
 
-1. **Launch a Targeted Retention Review in `Production`:**
-   - *Supporting Finding:* `Production` accounts for **79.81%** of all terminations (**39.71%** turnover) and the lowest mean salary (**$59,953.55**).
-   - *Action & Validation:* Conduct market compensation benchmarking for `Production Technician I/II` roles and structured stay-interviews focusing on shift `hours` and pay expectations. Pilot changes in high-attrition Production teams first and track 6-month retention changes.
-2. **Rebalance Recruitment Channel Mix & Validate Role Confounding:**
-   - *Supporting Finding:* `Google Search` (**61.22%**) and `Diversity Job Fair` (**55.17%**) show 2–3x higher turnover than `Indeed` (**24.14%**), `LinkedIn` (**23.68%**), and `Employee Referral` (**16.13%**).
-   - *Action & Validation:* Before cutting channels, cross-tabulate recruitment source by department/position to separate channel quality from role-level turnover (e.g., Production hiring). Expand structured employee referral incentives where appropriate.
-3. **Establish Early-Intervention Coaching for `Needs Improvement` Staff:**
-   - *Supporting Finding:* `Needs Improvement` employees show **55.56%** turnover, **2.99** engagement, and **11.33** average absence days.
-   - *Action & Validation:* Use Page 3's *Priority Retention Watchlist* to trigger manager 1-on-1 check-ins and targeted development plans for active high-risk employees before dissatisfaction turns into resignation.
-4. **Standardize HR Data Governance at Source:**
-   - *Supporting Finding:* Duplicate `ManagerID` mappings (`Brandon R. LeBlanc`: IDs `1` & `3`; `Michael Albert`: IDs `22` & `30`), mixed date formats with 2-digit years, trailing spaces, and inconsistent `Gender`/`Termination` schemas exist in `HRDataset.xlsx`.
-   - *Action & Validation:* Enforce data validation rules in HR intake templates (ISO `YYYY-MM-DD` dates, controlled picklists, unique `ManagerID` keys) to prevent silent date-century or aggregation errors.
+1. **Launch a Targeted Retention Program in `Production`:**
+   - *Supporting Finding:* `Production` drives **79.81%** of terminations (**40.89%** turnover; **47.27%** in `Production Technician II`) and has the lowest average salary (**\$60,035.98**).
+   - *Action & Validation:* Benchmark pay bands for `Production Technician I/II` and conduct structured stay-interviews focused on shift `hours` and workload. Pilot improvements in one Production unit and monitor 6-month attrition before scaling.
+2. **Audit Recruitment Channel ROI by Department:**
+   - *Supporting Finding:* `Google Search` (**61.22%**) and `Diversity Job Fair` (**57.14%**) show >2x the turnover of `Indeed` (**25.93%**), `LinkedIn` (**24.66%**), and `Employee Referral` (**16.67%**).
+   - *Action & Validation:* Cross-tabulate channel turnover within `Production` vs. `IT/IS`/`Sales` to isolate channel quality from role mix, and expand structured employee referral programs.
+3. **Operationalize the *Priority Retention Watchlist* for Early Intervention:**
+   - *Supporting Finding:* **19** high-risk staff represent **\$1.2M** in payroll exposure, and `Needs Improvement` staff show **58.82%** turnover and **3.01** engagement.
+   - *Action & Validation:* Establish monthly HR-manager reviews using Page 3's watchlist (prioritizing active high-salary/low-engagement roles such as `IT Manager` and `Production Technician I/II`) to deploy coaching or role-fit adjustments early.
+4. **Integrate Incremental `EmployeeNew` Records & Strengthen Source Data Governance:**
+   - *Supporting Finding:* `EmployeeNew` (**13** active rows) is currently excluded from the 298-row Power BI model; raw `Birthday` strings include 2-digit years; `Manager` contains duplicate names under separate IDs (`1`/`3` and `22`/`30`).
+   - *Action & Validation:* Standardize intake validation (ISO `YYYY-MM-DD` dates, unique `ManagerID` keys, consistent `Gender`/`Termination` picklists) and decide whether to append `EmployeeNew` in Power Query.
 
 ---
 
 ## 11. Conclusion
 
-This project delivers an end-to-end HR Business Intelligence solution that transforms fragmented, multi-sheet Excel data (**311** employees across 7 sheets) into a structured Power BI semantic model and a three-page executive dashboard. It successfully answers key leadership questions around workforce composition, departmental turnover (**39.71%** in `Production` vs. **33.44%** overall), voluntary departure drivers (**84.62%** voluntary exits), recruitment channel retention disparities (**7.69%–61.22%**), and manager/payroll risk exposure—packaged with clean multi-theme visual design for portfolio and stakeholder presentation.
+This project delivers a complete HR Business Intelligence solution that cleans raw multi-sheet Excel data (`Employee` + 5 lookup tables) via Power Query, models it in a Star/Snowflake schema in Power BI, and communicates workforce health across three executive-ready pages. It successfully answers leadership's core questions on workforce scale (**298** employees, **\$20.44M** payroll), attrition concentration (`Production` at **40.89%** vs. **34.90%** overall), voluntary exit drivers (**84.62%** voluntary), sourcing quality (**8.33%–61.22%** turnover), and high-risk retention/absence exposure (**19** high-risk staff, **\$1.2M** payroll exposure, **\$820K** estimated absence cost).
 
 ---
 
 ## 12. Limitations & Future Improvements
 
-- **Synthetic Dataset & Missing Temporal Snapshots:** The dataset is synthetic and lacks longitudinal monthly/annual snapshots of satisfaction, engagement, salary changes, and absence records, limiting causal inference and time-series trend forecasting.
-- **Two-Digit Year Parsing Risk in Raw `Birthday` Data:** **169 of 311** `Birthday` entries in `HRDataset.xlsx` are stored as `MM/DD/YY` text strings (e.g., `'08/26/80'`, `'04/17/66'`). Depending on parser/locale pivot rules (e.g., `1930–2029` vs. `1969` cutoff), older birth years can misparse into `20xx` unless explicitly adjusted.
-- **Duplicate Manager Names with Multiple IDs:** In the `Manager` sheet, `Brandon R. LeBlanc` (`ManagerID` 1 and 3) and `Michael Albert` (`ManagerID` 22 and 30) each have two IDs, which requires care when reporting at `ManagerID` vs. `ManagerName` grain.
-- **Unobserved `Location` in `EmployeeNew`:** The 13 records in `EmployeeNew` omit the `Location` state column present in `Employee`.
-- **Inaccessible Binary `DataModel` in Audit:** Because `.pbix` stores the semantic model (`DataModel`) in `Xpress9`-compressed binary format rather than plain-text `.pbip`/TMDL files, exact DAX measure formulas and Power Query M transformations cannot be version-controlled or diffed on GitHub.
+- **Synthetic Cross-Sectional Data:** The dataset is synthetic and lacks historical monthly/annual snapshots of satisfaction, engagement, or salary progression, preventing time-series forecasting or causal proof.
+- **Unmerged `EmployeeNew` Worksheet:** `HRDataset.xlsx` contains **13** additional `Active` rows in `EmployeeNew` that are not currently appended into the **298**-row Power BI `Employee` table.
+- **Two-Digit Year Parsing Risk in Raw `Birthday` Data:** **163 of 298** `Birthday` values in `Employee` are stored as `MM/DD/YY` strings (e.g., `'04/17/66'`), which require careful century-cutoff handling so `19xx` birth years are not parsed into `20xx`.
+- **Duplicate Manager Names with Multiple IDs:** `Brandon R. LeBlanc` (`ManagerID` 1 and 3) and `Michael Albert` (`ManagerID` 22 and 30) each have two IDs in the `Manager` table.
+- **Binary `.pbix` Storage:** Storing the semantic model in compressed `.pbix` (`DataModel`) rather than plain-text `.pbip`/TMDL prevents direct Git diffing of DAX formulas and Power Query M scripts.
 - **Future Improvements:**
-  1. Export the report to **Power BI Project (`.pbip`) with TMDL** so DAX measures, relationships, and Power Query M scripts are plain-text and Git-diffable.
-  2. Add a dedicated **Date Calendar** table to analyze hiring cohorts, seasonal attrition, and monthly turnover trends.
-  3. Add exported dashboard screenshots under `docs/images/` for visual preview directly on GitHub.
+  1. Append `EmployeeNew` (`13` rows) into `Employee` in Power Query after harmonizing `Gender`, `Termination`, and missing `Location`.
+  2. Export to **Power BI Project (`.pbip`) with TMDL** for full plain-text version control of DAX and M code.
+  3. Add a dedicated **Date Calendar** table to analyze hiring cohorts and attrition trends over time.
 
 ---
 
@@ -305,8 +299,8 @@ This project delivers an end-to-end HR Business Intelligence solution that trans
 
 | Category | Tool / Technology | Purpose in Project |
 | :--- | :--- | :--- |
-| **Business Intelligence** | Power BI Desktop (PBIR v3.5) | Semantic modeling, interactive multi-page report, bookmarks, field parameters |
-| **ETL & Calculations** | Power Query & DAX *(inside `.pbix`)* | Multi-sheet ingestion, schema standardization, `Measure` table & calculated columns |
+| **Business Intelligence** | Power BI Desktop (PBIR v3.5) | Semantic data modeling, 3-page interactive report, bookmarks, field parameters |
+| **ETL & Calculations** | Power Query & DAX | Multi-sheet ingestion, locale/type cleansing, `Measure` table & calculated columns |
 | **Data Source** | Microsoft Excel (`.xlsx`) | Multi-sheet raw HR workbook (`HRDataset.xlsx`) |
 | **UI & Styling** | Power BI JSON Custom Themes & PNG Icons | Multi-theme color/typography specifications (`Theme1`–`Theme3`) and KPI iconography |
 
@@ -318,18 +312,26 @@ This project delivers an end-to-end HR Business Intelligence solution that trans
 .
 ├── assets/
 │   ├── icons/
-│   │   ├── theme1/          # 10 PNG icons for Theme 1 KPIs, info button, and gender visual
-│   │   └── theme3/          # 6 PNG icons for Theme 3 stakeholder KPI cards
+│   │   ├── theme1/              # 10 PNG icons for Theme 1 KPIs, info button, and gender visual
+│   │   └── theme3/              # 6 PNG icons for Theme 3 stakeholder KPI cards
 │   └── themes/
-│       ├── Theme1.json      # Mint Emerald HR Analytics (active report theme)
-│       ├── Theme2.json      # Slate Steel Workforce Directory
-│       └── Theme3.json      # Executive Sapphire & Amber
+│       ├── Theme1.json          # Mint Emerald HR Analytics (active report theme)
+│       ├── Theme2.json          # Slate Steel Workforce Directory
+│       └── Theme3.json          # Executive Sapphire & Amber
 ├── data/
-│   └── HRDataset.xlsx       # Source HR workbook (7 sheets, 311 combined employee records)
+│   └── HRDataset.xlsx           # Source HR workbook (7 sheets)
+├── docs/
+│   └── images/                  # Dashboard, Data Model, and Power Query screenshots
+│       ├── executive-summary.png
+│       ├── executive-interaction.png
+│       ├── workforce-database.png
+│       ├── stakeholder-insights.png
+│       ├── data-model.png
+│       └── power-query-steps.png
 ├── report/
 │   └── K53-Dang Minh Phat.pbix  # Power BI Desktop report (PBIR format + embedded DataModel)
-├── .gitignore               # Ignores .pbi local/cache files, Office lock files, OS/IDE clutter
-└── README.md                # Project & analytical documentation
+├── .gitignore                   # Ignores .pbi local/cache files, Office lock files, OS/IDE clutter
+└── README.md                    # Project & analytical documentation
 ```
 
 ---
@@ -343,8 +345,8 @@ This project delivers an end-to-end HR Business Intelligence solution that trans
 ### Opening & Refreshing the Report
 1. Clone this repository:
    ```bash
-   git clone <your-repository-url>
-   cd <repository-folder>
+   git clone https://github.com/753minhphat753/HR-Analysis.git
+   cd HR-Analysis
    ```
 2. Open [`report/K53-Dang Minh Phat.pbix`](report/K53-Dang%20Minh%20Phat.pbix) in **Power BI Desktop**.
    - All visuals, embedded themes/icons, and cached data load immediately without extra setup.
