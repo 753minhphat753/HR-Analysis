@@ -1,0 +1,23 @@
+# Power BI Project (.pbip) local & cache files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Temporary Office / Excel lock files
+~$*.xlsx
+~$*.xlsm
+~$*.xls
+~$*.pbix
+
+# Backups, logs, and temp files
+*.tmp
+*.bak
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE settings
+.vscode/
+.idea/
